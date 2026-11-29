@@ -4,7 +4,7 @@ import numpy as np
 
 st.set_page_config(page_title="Mobile Price Predictor", layout="centered")
 
-# --- CSS ---
+# --- CSS - ALL DROP BOX FIX ---
 st.markdown("""
 <style>
 .stApp {
@@ -18,7 +18,7 @@ h1 {
 h2, h3 {
     color: white !important;
 }
-.stSelectbox label, .stSlider label, .stNumberInput label {
+.stSelectbox label {
     color: white !important;
     font-weight: bold;
 }
@@ -32,14 +32,22 @@ h2, h3 {
     border: none !important;
     width: 100% !important;
 }
-p, span, div {
-    color: white;
+/* ALL DROP BOX OPTIONS - BLACK FIX - Brand, RAM, Camera, Storage, Battery, Screen */
+div[data-baseweb="popover"] div,
+div[data-baseweb="menu"] div,
+div[data-baseweb="option"],
+ul li {
+    color: black !important;
+    background-color: white !important;
+}
+div[data-baseweb="select"] div {
+    color: black !important;
 }
 </style>
 """, unsafe_allow_html=True)
 
 st.title("📱 Mobile Price Predictor")
-st.markdown("<p style='text-align:center; font-size:18px;'>Select features & get price instantly!</p>", unsafe_allow_html=True)
+st.markdown("<p style='text-align:center; font-size:18px; color:white;'>Select features & get price instantly!</p>", unsafe_allow_html=True)
 
 # --- DATA LOAD ---
 @st.cache_data
@@ -80,7 +88,7 @@ if st.button("🔮 PREDICT PRICE"):
 
     st.markdown(f"""
     <div style="background-color:#FFD700; padding:25px; border-radius:20px; text-align:center; margin-top:20px;">
-        <p style="color:black !important; font-size:18px; margin:0;">📱 Your Selection: {brand} | {ram}GB RAM | {storage}GB Storage | {camera}MP Camera</p>
+        <p style="color:black !important; font-size:18px; margin:0;">📱 Your Selection: {brand} | {ram}GB RAM | {storage}GB Storage | {camera}MP Camera | {battery}mAh Battery | {screen} inch</p>
         <h1 style="color:black !important; font-size:42px !important; margin:10px 0 0 0;">💰 Predicted Price: Rs. {price:,}</h1>
         <p style="color:black !important; font-size:16px; margin:10px 0 0 0;">✅ Best Price For This Configuration</p>
     </div>
@@ -93,26 +101,14 @@ st.subheader("📊 Price Analysis - 3 Graphs")
 
 # Graph 1 - Brand Wise Average Price
 st.write("### 1. Brand Wise Average Price")
-try:
-    chart1 = df.groupby('Brand')['Price'].mean()
-    st.bar_chart(chart1)
-except:
-    st.write("Apple - 65000, Samsung - 22000, OnePlus - 35000")
+st.bar_chart(df.groupby('Brand')['Price'].mean())
 
 # Graph 2 - RAM vs Price
 st.write("### 2. RAM vs Price")
-try:
-    chart2 = df.groupby('RAM')['Price'].mean()
-    st.line_chart(chart2)
-except:
-    st.write("RAM ekkuva aithe Price ekkuva avuthundi")
+st.line_chart(df.groupby('RAM')['Price'].mean())
 
 # Graph 3 - Storage vs Price
 st.write("### 3. Storage vs Price")
-try:
-    chart3 = df.groupby('Storage')['Price'].mean()
-    st.bar_chart(chart3)
-except:
-    st.write("Storage ekkuva aithe Price ekkuva avuthundi")
+st.bar_chart(df.groupby('Storage')['Price'].mean())
 
 st.success("✅ 3 Graphs Completed - EDA Done!")
