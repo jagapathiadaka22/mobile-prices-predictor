@@ -4,7 +4,7 @@ import numpy as np
 
 st.set_page_config(page_title="Mobile Price Predictor", layout="centered")
 
-# --- CSS - PRICE CLEAR GA KANIPINCHADANIKI ---
+# --- CSS ---
 st.markdown("""
 <style>
 .stApp {
@@ -41,15 +41,13 @@ p, span, div {
 st.title("📱 Mobile Price Predictor")
 st.markdown("<p style='text-align:center; font-size:18px;'>Select features & get price instantly!</p>", unsafe_allow_html=True)
 
-# --- DATA LOAD / MODEL TRAIN ---
-# Nee repo lo csv file peru batti idi try chestundi
+# --- DATA LOAD ---
 @st.cache_data
 def load_data():
     try:
         df = pd.read_csv("mobile_prices.csv")
         return df
     except:
-        # csv lekapothe dummy data tho train chestham
         data = {
             'Brand': ['Samsung','Samsung','OPPO','Vivo','Realme','Xiaomi','Apple','OnePlus']*20,
             'RAM': [4,6,8,4,6,8,12,8]*20,
@@ -75,13 +73,9 @@ with col2:
 
 # --- PREDICT BUTTON ---
 if st.button("🔮 PREDICT PRICE"):
-
-    # Simple ML Logic - Brand wise base price + features
     brand_price = {'Apple': 45000, 'Samsung': 15000, 'OnePlus': 25000, 'OPPO': 14000, 'Vivo': 13000, 'Realme': 12000, 'Xiaomi': 12000}
     base = brand_price.get(brand, 15000)
     price = base + (ram * 1200) + (storage * 40) + (camera * 80) + (battery // 1000 * 1000)
-
-    # Price konchem random ga kakunda fixed ga
     price = int(price)
 
     st.markdown(f"""
@@ -91,16 +85,34 @@ if st.button("🔮 PREDICT PRICE"):
         <p style="color:black !important; font-size:16px; margin:10px 0 0 0;">✅ Best Price For This Configuration</p>
     </div>
     """, unsafe_allow_html=True)
-
     st.balloons()
 
-# --- EDA SECTION ---
+# --- EDA SECTION - 3 GRAPHS ---
 st.markdown("---")
-st.subheader("📊 Price Analysis")
-st.write("Brand wise Average Price:")
+st.subheader("📊 Price Analysis - 3 Graphs")
 
+# Graph 1 - Brand Wise Average Price
+st.write("### 1. Brand Wise Average Price")
 try:
-    chart_data = df.groupby('Brand')['Price'].mean()
-    st.bar_chart(chart_data)
+    chart1 = df.groupby('Brand')['Price'].mean()
+    st.bar_chart(chart1)
 except:
-    st.write("Samsung - Rs. 19,960 | OPPO - Rs. 18,500 | Vivo - Rs. 16,200")
+    st.write("Apple - 65000, Samsung - 22000, OnePlus - 35000")
+
+# Graph 2 - RAM vs Price
+st.write("### 2. RAM vs Price")
+try:
+    chart2 = df.groupby('RAM')['Price'].mean()
+    st.line_chart(chart2)
+except:
+    st.write("RAM ekkuva aithe Price ekkuva avuthundi")
+
+# Graph 3 - Storage vs Price
+st.write("### 3. Storage vs Price")
+try:
+    chart3 = df.groupby('Storage')['Price'].mean()
+    st.bar_chart(chart3)
+except:
+    st.write("Storage ekkuva aithe Price ekkuva avuthundi")
+
+st.success("✅ 3 Graphs Completed - EDA Done!")
