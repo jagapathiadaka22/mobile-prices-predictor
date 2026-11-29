@@ -60,7 +60,7 @@ def load_data():
 
 df = load_data()
 
-# --- INPUTS ---
+# --- INPUTS - ANNI DROP BOX ---
 col1, col2 = st.columns(2)
 with col1:
     brand = st.selectbox("Select Brand", sorted(df['Brand'].unique().tolist()))
@@ -69,7 +69,7 @@ with col1:
 with col2:
     storage = st.selectbox("Storage (GB)", [32, 64, 128, 256, 512])
     battery = st.selectbox("Battery (mAh)", [3000, 4000, 4500, 5000, 6000])
-    screen = st.slider("Screen Size (inch)", 5.0, 7.0, 6.5)
+    screen = st.selectbox("Screen Size (inch)", [5.0, 5.5, 6.0, 6.1, 6.5, 6.7, 6.8, 7.0])
 
 # --- PREDICT BUTTON ---
 if st.button("🔮 PREDICT PRICE"):
